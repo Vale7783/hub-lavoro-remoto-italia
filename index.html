@@ -1,0 +1,1873 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hub Lavoro Remoto Italia — Smart Suite v11</title>
+  <style>
+    :root {
+      --bg: #f3f6fb;
+      --card: #ffffff;
+      --text: #18202c;
+      --muted: #5d6878;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --border: #dce3ee;
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --warn: #b45309;
+      --warn-bg: #fef3c7;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --info: #0369a1;
+      --info-bg: #e0f2fe;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      padding: 20px;
+      line-height: 1.45;
+    }
+
+    .app {
+      max-width: 1260px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: 1.45rem;
+    }
+
+    h2 {
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .section-header h2 {
+      margin-bottom: 2px;
+    }
+
+    .sub {
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .mb-12 {
+      margin-bottom: 12px;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tab {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 9px 14px;
+      border-radius: 9px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.88rem;
+    }
+
+    .tab.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .kpi-label {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .kpi-val {
+      font-size: 1.75rem;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .row-search {
+      grid-template-columns: 1fr auto auto auto;
+    }
+
+    .row-filters {
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      margin-bottom: 0;
+    }
+
+    .row-auto {
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    }
+
+    .auto-check {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+    }
+
+    .auto-check input[type="checkbox"] {
+      width: auto;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 9px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.88rem;
+      background: #fff;
+      color: var(--text);
+    }
+
+    button {
+      border: none;
+      border-radius: 8px;
+      padding: 9px 14px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.84rem;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-soft {
+      background: #edf2f7;
+      color: var(--text);
+    }
+
+    .btn-ok {
+      background: var(--ok-bg);
+      color: var(--ok);
+    }
+
+    .btn-danger {
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    .btn-info {
+      background: var(--info-bg);
+      color: var(--info);
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      color: var(--muted);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 600;
+    }
+
+    .b-info {
+      background: var(--info-bg);
+      color: var(--info);
+    }
+
+    .b-warn {
+      background: var(--warn-bg);
+      color: var(--warn);
+    }
+
+    .b-ok {
+      background: var(--ok-bg);
+      color: var(--ok);
+    }
+
+    .b-danger {
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    .actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .section {
+      display: none;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    .alert-box {
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      margin-bottom: 12px;
+    }
+
+    .alert-ok {
+      background: var(--ok-bg);
+      color: var(--ok);
+    }
+
+    .log-list {
+      list-style: none;
+      display: grid;
+      gap: 6px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .panel-box {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      border-radius: 10px;
+      padding: 14px;
+      margin-top: 14px;
+    }
+
+    .panel-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 14px;
+      margin-top: 10px;
+    }
+
+    .task-list {
+      list-style: none;
+      display: grid;
+      gap: 7px;
+      margin-top: 8px;
+    }
+
+    .task-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 0.85rem;
+      background: #fff;
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      border-radius: 8px;
+    }
+
+    .task-item input[type="checkbox"] {
+      width: auto;
+      margin-top: 3px;
+    }
+
+    .task-done {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .msg-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .mini-meta {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .chips-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .chip-btn {
+      background: #eef2ff;
+      color: #1e3a8a;
+      border: 1px solid #c7d2fe;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .chip-btn.active-chip {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    @media (max-width: 780px) {
+      .row-search {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div>
+      <h1>Hub Lavoro Remoto Italia — Smart Suite v11</h1>
+      <div class="sub">File unico pronto per GitHub Pages, ricerche salvate e multi-selezione, mansioni e fatturazione</div>
+    </div>
+    <div class="tabs" id="main-tabs">
+      <button type="button" class="tab active" data-tab="dashboard">Dashboard</button>
+      <button type="button" class="tab" data-tab="proposte">Proposte &amp; Ricerca</button>
+      <button type="button" class="tab" data-tab="incarichi">Incarichi &amp; Operatività</button>
+      <button type="button" class="tab" data-tab="automazioni">Automazioni</button>
+      <button type="button" class="tab" data-tab="dati">CSV &amp; Backup</button>
+    </div>
+  </header>
+
+  <div class="kpis">
+    <div class="card"><div class="kpi-label">Proposte Pronte da Scegliere</div><div class="kpi-val" id="kpi-prop">5</div></div>
+    <div class="card"><div class="kpi-label">Incarichi Attivi</div><div class="kpi-val" id="kpi-inc">2</div></div>
+    <div class="card"><div class="kpi-label">In Scadenza (&le; 4 giorni)</div><div class="kpi-val" id="kpi-urgent">2</div></div>
+    <div class="card"><div class="kpi-label">Da Fatturare / Incassare</div><div class="kpi-val" id="kpi-bill">2</div></div>
+  </div>
+
+  <section id="dashboard" class="section active">
+    <div class="card">
+      <div class="section-header">
+        <h2>Priorità operative e flusso automatico</h2>
+        <div class="actions">
+          <button type="button" class="btn-ok" id="btn-dash-gen">+ Genera nuove proposte auto</button>
+          <button type="button" class="btn-primary" id="btn-dash-run">Esegui automazioni ora</button>
+        </div>
+      </div>
+      <div id="dash-banner" class="alert-box alert-ok">Motore v11 pronto: proposte iniziali, incarichi attivi, ricerche salvate e mansioni caricati.</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Elemento</th><th>Categoria</th><th>Scadenza</th><th>Priorità</th><th>Stato</th><th>Azione rapida</th></tr>
+          </thead>
+          <tbody id="dash-table"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="proposte" class="section">
+    <div class="card">
+      <div class="section-header">
+        <div>
+          <h2>Ricerca e proposte remote Italia</h2>
+          <div class="sub">Seleziona una o più ricerche salvate (es. <em>amministrativo, business plan, controllo gestione, back-office</em>) oppure aggiungi una nuova ricerca.</div>
+        </div>
+        <button type="button" class="btn-ok" id="btn-gen-proposals">+ Aggiungi altre proposte</button>
+      </div>
+
+      <div class="row row-search">
+        <input id="search-query" type="search" placeholder="Scrivi una ricerca o parola chiave (es. amministrativo, business plan, gestione, back-office)..." />
+        <button type="button" class="btn-primary" id="btn-run-search">Cerca e salva ricerca</button>
+        <button type="button" class="btn-soft" id="btn-select-all-searches">Tutte le ricerche</button>
+        <button type="button" class="btn-soft" id="btn-clear-search">Azzera filtri</button>
+      </div>
+
+      <div class="mini-meta" style="margin-bottom:6px;"><strong>Le tue ricerche scelte (clicca per attivare/disattivare in combinazione):</strong></div>
+      <div class="chips-box" id="saved-searches-box"></div>
+
+      <div class="row row-filters">
+        <select id="filter-tipo">
+          <option value="ALL">Tutte le tipologie contrattuali</option>
+          <option value="Partita IVA">Partita IVA</option>
+          <option value="Dipendente">Dipendente</option>
+          <option value="Collaborazione">Collaborazione</option>
+        </select>
+        <select id="filter-stato">
+          <option value="ALL">Tutti gli stati proposta</option>
+          <option value="Da scegliere">Da scegliere</option>
+          <option value="Scelto">Scelto</option>
+          <option value="Scartato">Scartato</option>
+        </select>
+        <div id="search-status" class="mini-meta" style="align-self:center;">Catalogo Italia attivo.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Ruolo proposto</th><th>Azienda / Ente</th><th>Portale &amp; Contatto</th><th>Contratto</th><th>Compenso stimato</th><th>Scadenza</th><th>Stato</th><th>La tua scelta</th></tr>
+          </thead>
+          <tbody id="prop-table"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="incarichi" class="section">
+    <div class="card">
+      <h2>Nuovo incarico reale (con avvio automatico mansioni &amp; fatturazione)</h2>
+      <div class="row">
+        <input id="inc-titolo" placeholder="Titolo incarico o pratica" />
+        <input id="inc-cliente" placeholder="Ragione sociale / Committente" />
+        <input id="inc-email" placeholder="Email / PEC committente" />
+        <select id="inc-tipo">
+          <option value="Partita IVA" selected>Partita IVA</option>
+          <option value="Collaborazione">Collaborazione</option>
+          <option value="Dipendente">Dipendente</option>
+        </select>
+        <input id="inc-compenso" placeholder="Compenso (es. € 600 / € 35/h)" />
+        <input id="inc-scadenza" type="date" value="2026-12-10" />
+      </div>
+      <div class="row">
+        <select id="inc-priorita">
+          <option value="Alta">Priorità Alta</option>
+          <option value="Media" selected>Priorità Media</option>
+          <option value="Bassa">Priorità Bassa</option>
+        </select>
+        <select id="inc-stato">
+          <option>Da avviare</option>
+          <option>In lavorazione</option>
+          <option>In attesa di riscontro</option>
+          <option>Completato</option>
+        </select>
+        <input id="inc-piva" placeholder="P.IVA / CF cliente (opzionale)" />
+        <input id="inc-sdi" placeholder="Codice SDI o PEC fattura (opzionale)" />
+        <button type="button" class="btn-primary" id="btn-add-inc">+ Crea incarico e genera flusso</button>
+      </div>
+      <textarea id="inc-nota" rows="2" placeholder="Dettaglio operativo, output richiesto o riferimenti..."></textarea>
+    </div>
+
+    <div class="card">
+      <div class="section-header">
+        <div>
+          <h2>Elenco incarichi attivi</h2>
+          <div class="sub">Clicca <strong>Apri scheda operativa</strong> su qualsiasi incarico per inviare l'accettazione, spuntare le mansioni giornaliere e gestire fattura/dati fiscali.</div>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Incarico</th><th>Committente</th><th>Contratto &amp; Compenso</th><th>Mansioni oggi</th><th>Fattura / Pagamento</th><th>Scadenza</th><th>Priorità</th><th>Stato</th><th>Azioni</th></tr>
+          </thead>
+          <tbody id="inc-table"></tbody>
+        </table>
+      </div>
+      <div id="op-workspace" class="panel-box" style="display:none;"></div>
+    </div>
+  </section>
+
+  <section id="automazioni" class="section">
+    <div class="card">
+      <h2>Motore di automazione completo</h2>
+      <div class="row row-auto">
+        <label class="auto-check"><input type="checkbox" id="auto-proposte" checked /> Proponi automaticamente nuovi ruoli remoti Italia</label>
+        <label class="auto-check"><input type="checkbox" id="auto-kit" checked /> Genera in automatico mail accettazione + mansioni del giorno alla scelta</label>
+        <label class="auto-check"><input type="checkbox" id="auto-urgenza" checked /> Alza priorità ad <strong>Alta</strong> se mancano &le; 4 giorni</label>
+        <label class="auto-check"><input type="checkbox" id="auto-ordina" checked /> Ordina automaticamente per priorità e scadenza</label>
+      </div>
+      <div class="actions mb-12">
+        <button type="button" class="btn-primary" id="btn-auto-run">Esegui automazioni ora</button>
+      </div>
+      <ul class="log-list" id="auto-log"></ul>
+    </div>
+  </section>
+
+  <section id="dati" class="section">
+    <div class="card">
+      <h2>Esportazione CSV, Backup JSON e Ripristino</h2>
+      <p class="sub mb-12">Esporta un foglio CSV, salva un file di backup JSON sul computer o ripristina un backup precedente in un clic.</p>
+      <div class="actions">
+        <button type="button" class="btn-primary" id="btn-export-csv">Esporta CSV completo</button>
+        <button type="button" class="btn-info" id="btn-export-json">Scarica Backup JSON</button>
+        <label class="btn-soft" style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;">
+          Ripristina Backup JSON
+          <input type="file" id="input-import-json" accept=".json,application/json" style="display:none;" />
+        </label>
+        <button type="button" class="btn-danger" id="btn-reset-demo">Ripristina valori iniziali</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+(function() {
+  var TODAY = "2026-12-05";
+  var STORAGE_KEY = "hub_remoto_italia_v11_single";
+  var FALLBACK_KEYS = [
+    "hub_remoto_italia_v11",
+    "hub_remoto_italia_workflow_v10",
+    "hub_remoto_italia_workflow_v9",
+    "hub_remoto_italia_workflow_v8",
+    "hub_remoto_italia_auto_e_ricerca_v7",
+    "hub_remoto_italia_auto_e_ricerca_v5"
+  ];
+
+  var autoCatalog = [
+    {
+      ruolo: "Consulente Amministrativo & Gestionale Remoto",
+      azienda: "Studio Consulenza Impresa Italia S.r.l.",
+      email: "amministrazione@studioconsulenzaimpresa.it",
+      fonte: "LinkedIn",
+      tipo: "Partita IVA",
+      compenso: "€ 950 / mese",
+      scadenza: "2026-12-10",
+      ambito: "100% Remoto · Italia",
+      mansioni: [
+        "Inviare conferma accettazione incarico e richiedere P.IVA + Codice SDI per fatturazione",
+        "Acquisire accesso alle cartelle condivise e all'elenco pratiche del mese",
+        "Verificare scadenze amministrative della giornata e aggiornare il prospetto di controllo",
+        "Inviare riepilogo serale delle pratiche lavorate al referente"
+      ]
+    },
+    {
+      ruolo: "Remote Operations & Pratiche Specialist",
+      azienda: "Servizi Aziendali & PA Italia S.r.l.",
+      email: "hr.remote@serviziaziendalipa.it",
+      fonte: "InfoJobs",
+      tipo: "Dipendente",
+      compenso: "€ 1.650 netti / mese",
+      scadenza: "2026-12-14",
+      ambito: "100% Remoto · Italia",
+      mansioni: [
+        "Confermare disponibilità e firmare lettera di assunzione / accordo agile",
+        "Attivare account aziendale, chat operativa e calendario briefing mattutino",
+        "Lavorare la coda giornaliera delle pratiche assegnate in ordine di urgenza",
+        "Segnalare eventuali blocchi documentali entro fine turno"
+      ]
+    },
+    {
+      ruolo: "Docente / Tutor Business Plan & Microcredito",
+      azienda: "Accademia Formazione Remota Italia",
+      email: "didattica@accademiaformazioneremota.it",
+      fonte: "Candidatura spontanea",
+      tipo: "Collaborazione",
+      compenso: "€ 40 / ora",
+      scadenza: "2026-12-17",
+      ambito: "100% Remoto · Italia",
+      mansioni: [
+        "Confermare calendario lezioni online e modalità di pagamento del compenso",
+        "Ricevere programma didattico, elenco corsisti e link aula virtuale",
+        "Preparare dispense/esercitazioni sul Business Plan per la sessione odierna",
+        "Compilare registro presenze e report avanzamento gruppi a fine lezione"
+      ]
+    },
+    {
+      ruolo: "Consulente Controllo Gestione & Reporting",
+      azienda: "Network PMI Digitali Italia S.r.l.",
+      email: "progetti@networkpmidigitali.it",
+      fonte: "Malt",
+      tipo: "Partita IVA",
+      compenso: "€ 800 / progetto",
+      scadenza: "2026-12-19",
+      ambito: "100% Remoto · Italia",
+      mansioni: [
+        "Accettare preventivo sulla piattaforma e richiedere dati fiscali del committente",
+        "Scaricare i file contabili/gestionali e verificare la quadratura iniziale",
+        "Costruire il cruscotto margini/costi secondo il brief ricevuto",
+        "Condividere bozza intermedia e fissare call di revisione"
+      ]
+    },
+    {
+      ruolo: "Back-Office Amministrativo & Documentale Full Remote",
+      azienda: "Gruppo Servizi Integrati Italia S.p.A.",
+      email: "selezione@grupposerviziintegrati.it",
+      fonte: "Indeed Italia",
+      tipo: "Dipendente",
+      compenso: "€ 1.550 netti / mese",
+      scadenza: "2026-12-22",
+      ambito: "100% Remoto · Italia",
+      mansioni: [
+        "Confermare accettazione proposta e inviare documenti per attivazione contratto",
+        "Collegarsi al gestionale documentale e controllare le richieste entranti del giorno",
+        "Archiviare e protocollare le pratiche evase secondo le linee guida",
+        "Chiudere il registro giornaliero delle attività completate"
+      ]
+    },
+    {
+      ruolo: "Specialista Rendicontazione & Pratiche Enti Remoto",
+      azienda: "Consorzio Sviluppo Territoriale Italia",
+      email: "ufficio.progetti@consorziosviluppoitalia.it",
+      fonte: "LinkedIn",
+      tipo: "Collaborazione",
+      compenso: "€ 1.100 / mese",
+      scadenza: "2026-12-20",
+      ambito: "100% Remoto · Italia",
+      mansioni: [
+        "Confermare incarico remoto e raccogliere documentazione di progetto",
+        "Verificare giustificativi di spesa, allegati e conformità formale",
+        "Aggiornare il registro di rendicontazione periodica",
+        "Inviare stato avanzamento e segnalare eventuali integrazioni"
+      ]
+    }
+  ];
+
+  var initialData = {
+    settings: { autoProposte: true, autoKit: true, autoUrgenza: true, autoOrdina: true },
+    savedSearches: ["amministrativo", "business plan", "controllo gestione", "back-office"],
+    activeSearchTerms: [],
+    logs: ["Sistema v11 avviato il 2026-12-05: ricerche salvate, selezione multipla, mansioni giornaliere e salvataggio dati pronti."],
+    proposals: [
+      {
+        id: 1001,
+        ruolo: "Consulente Amministrativo & Gestionale Remoto",
+        azienda: "Studio Consulenza Impresa Italia S.r.l.",
+        email: "amministrazione@studioconsulenzaimpresa.it",
+        fonte: "LinkedIn",
+        tipo: "Partita IVA",
+        compenso: "€ 950 / mese",
+        scadenza: "2026-12-10",
+        ambito: "100% Remoto · Italia",
+        stato: "Da scegliere",
+        mansioni: [
+          "Inviare conferma accettazione incarico e richiedere P.IVA + Codice SDI per fatturazione",
+          "Acquisire accesso alle cartelle condivise e all'elenco pratiche del mese",
+          "Verificare scadenze amministrative della giornata e aggiornare il prospetto di controllo",
+          "Inviare riepilogo serale delle pratiche lavorate al referente"
+        ]
+      },
+      {
+        id: 1002,
+        ruolo: "Remote Operations & Pratiche Specialist",
+        azienda: "Servizi Aziendali & PA Italia S.r.l.",
+        email: "hr.remote@serviziaziendalipa.it",
+        fonte: "InfoJobs",
+        tipo: "Dipendente",
+        compenso: "€ 1.650 netti / mese",
+        scadenza: "2026-12-14",
+        ambito: "100% Remoto · Italia",
+        stato: "Da scegliere",
+        mansioni: [
+          "Confermare disponibilità e firmare lettera di assunzione / accordo agile",
+          "Attivare account aziendale, chat operativa e calendario briefing mattutino",
+          "Lavorare la coda giornaliera delle pratiche assegnate in ordine di urgenza",
+          "Segnalare eventuali blocchi documentali entro fine turno"
+        ]
+      },
+      {
+        id: 1003,
+        ruolo: "Docente / Tutor Business Plan & Microcredito",
+        azienda: "Accademia Formazione Remota Italia",
+        email: "didattica@accademiaformazioneremota.it",
+        fonte: "Candidatura spontanea",
+        tipo: "Collaborazione",
+        compenso: "€ 40 / ora",
+        scadenza: "2026-12-17",
+        ambito: "100% Remoto · Italia",
+        stato: "Da scegliere",
+        mansioni: [
+          "Confermare calendario lezioni online e modalità di pagamento del compenso",
+          "Ricevere programma didattico, elenco corsisti e link aula virtuale",
+          "Preparare dispense/esercitazioni sul Business Plan per la sessione odierna",
+          "Compilare registro presenze e report avanzamento gruppi a fine lezione"
+        ]
+      },
+      {
+        id: 1004,
+        ruolo: "Consulente Controllo Gestione & Reporting",
+        azienda: "Network PMI Digitali Italia S.r.l.",
+        email: "progetti@networkpmidigitali.it",
+        fonte: "Malt",
+        tipo: "Partita IVA",
+        compenso: "€ 800 / progetto",
+        scadenza: "2026-12-19",
+        ambito: "100% Remoto · Italia",
+        stato: "Da scegliere",
+        mansioni: [
+          "Accettare preventivo sulla piattaforma e richiedere dati fiscali del committente",
+          "Scaricare i file contabili/gestionali e verificare la quadratura iniziale",
+          "Costruire il cruscotto margini/costi secondo il brief ricevuto",
+          "Condividere bozza intermedia e fissare call di revisione"
+        ]
+      },
+      {
+        id: 1005,
+        ruolo: "Back-Office Amministrativo & Documentale Full Remote",
+        azienda: "Gruppo Servizi Integrati Italia S.p.A.",
+        email: "selezione@grupposerviziintegrati.it",
+        fonte: "Indeed Italia",
+        tipo: "Dipendente",
+        compenso: "€ 1.550 netti / mese",
+        scadenza: "2026-12-22",
+        ambito: "100% Remoto · Italia",
+        stato: "Da scegliere",
+        mansioni: [
+          "Confermare accettazione proposta e inviare documenti per attivazione contratto",
+          "Collegarsi al gestionale documentale e controllare le richieste entranti del giorno",
+          "Archiviare e protocollare le pratiche evase secondo le linee guida",
+          "Chiudere il registro giornaliero delle attività completate"
+        ]
+      }
+    ],
+    incs: [
+      {
+        id: 201,
+        titolo: "Chiusura riepilogo amministrativo e quadratura pratiche",
+        cliente: "Studio Partner Remoto S.r.l.",
+        email: "contabilita@studiopartnerremoto.it",
+        tipo: "Partita IVA",
+        compenso: "€ 450",
+        piva: "IT06543210489",
+        sdi: "M5UXCR1",
+        fatturaStato: "Da fatturare",
+        confermaInviata: true,
+        scadenza: "2026-12-07",
+        priorita: "Alta",
+        stato: "In lavorazione",
+        nota: "Verificare pezze giustificative e inviare riepilogo finale",
+        tasks: [
+          { id: 1, text: "Conferma incarico e dati fatturazione acquisiti", done: true },
+          { id: 2, text: "Controllare ultime ricevute e quadratura movimenti", done: false },
+          { id: 3, text: "Inviare prospetto definitivo via email al cliente", done: false },
+          { id: 4, text: "Emettere fattura elettronica al codice SDI M5UXCR1", done: false }
+        ]
+      },
+      {
+        id: 202,
+        titolo: "Raccolta documenti e verifica avanzamento lavori cantiere",
+        cliente: "ADRI Multiservizi Edili S.r.l.s.",
+        email: "info@adrimultiserviziedili.it",
+        tipo: "Partita IVA",
+        compenso: "€ 700 / mese",
+        piva: "IT02489120975",
+        sdi: "KRRH6B9",
+        fatturaStato: "Fatturata",
+        confermaInviata: true,
+        scadenza: "2026-12-08",
+        priorita: "Alta",
+        stato: "In attesa di riscontro",
+        nota: "In attesa trasmissione ultimi allegati fotografici e SAL",
+        tasks: [
+          { id: 1, text: "Verificare documentazione cantiere ricevuta", done: true },
+          { id: 2, text: "Sollecitare allegati fotografici mancanti", done: true },
+          { id: 3, text: "Aggiornare scheda avanzamento lavori", done: false }
+        ]
+      }
+    ]
+  };
+
+  var selectedIncId = null;
+  var currentMsgType = "accettazione";
+
+  function cloneData(obj) {
+    return JSON.parse(JSON.stringify(obj));
+  }
+
+  function buildDailyTasks(role, tipo, customList) {
+    var base = Array.isArray(customList) && customList.length > 0 ? customList : [
+      "Confermare per iscritto accettazione incarico e richiedere dati fiscali/operativi",
+      "Raccogliere documenti, accessi e priorità della giornata dal referente",
+      "Eseguire le attività operative previste per oggi su " + role,
+      "Inviare aggiornamento di avanzamento e verificare stato " + (tipo === "Partita IVA" ? "fatturazione" : "compenso")
+    ];
+    return base.map(function(txt, idx) {
+      return { id: idx + 1, text: txt, done: false };
+    });
+  }
+
+  function normalizeStringArray(arr, fallback) {
+    var out = [];
+    if (Array.isArray(arr)) {
+      for (var i = 0; i < arr.length; i++) {
+        var s = String(arr[i] || "").toLowerCase().replace(/^\s+|\s+$/g, "");
+        if (s && out.indexOf(s) === -1) out.push(s);
+      }
+    }
+    return out.length > 0 ? out : (fallback ? fallback.slice() : []);
+  }
+
+  function normalizeState(parsed) {
+    var rawIncs = Array.isArray(parsed && parsed.incs) ? parsed.incs : [];
+    var normalizedIncs = rawIncs.map(function(item, i) {
+      var safe = item || {};
+      var tipo = safe.tipo || "Partita IVA";
+      return {
+        id: safe.id || (Date.now() + i),
+        titolo: safe.titolo || "Incarico",
+        cliente: safe.cliente || "Committente",
+        email: safe.email || "",
+        tipo: tipo,
+        compenso: safe.compenso || "Da concordare",
+        piva: safe.piva || "",
+        sdi: safe.sdi || "",
+        fatturaStato: safe.fatturaStato || ((tipo === "Partita IVA") ? "Da fatturare" : "Contratto / Busta paga"),
+        confermaInviata: !!safe.confermaInviata,
+        scadenza: safe.scadenza || "2026-12-10",
+        priorita: safe.priorita || "Media",
+        stato: safe.stato || "In lavorazione",
+        nota: safe.nota || "",
+        tasks: Array.isArray(safe.tasks) && safe.tasks.length > 0
+          ? safe.tasks
+          : buildDailyTasks(safe.titolo || "Incarico", tipo, null)
+      };
+    });
+
+    var savedSearches = normalizeStringArray(parsed && parsed.savedSearches, initialData.savedSearches);
+    var activeSearchTerms = normalizeStringArray(parsed && parsed.activeSearchTerms, []);
+    var validActive = [];
+    for (var a = 0; a < activeSearchTerms.length; a++) {
+      if (savedSearches.indexOf(activeSearchTerms[a]) !== -1 && validActive.indexOf(activeSearchTerms[a]) === -1) {
+        validActive.push(activeSearchTerms[a]);
+      }
+    }
+
+    return {
+      settings: {
+        autoProposte: parsed && parsed.settings ? parsed.settings.autoProposte !== false : true,
+        autoKit: parsed && parsed.settings ? parsed.settings.autoKit !== false : true,
+        autoUrgenza: parsed && parsed.settings ? parsed.settings.autoUrgenza !== false : true,
+        autoOrdina: parsed && parsed.settings ? parsed.settings.autoOrdina !== false : true
+      },
+      savedSearches: savedSearches,
+      activeSearchTerms: validActive,
+      logs: Array.isArray(parsed && parsed.logs) && parsed.logs.length > 0
+        ? parsed.logs.slice(0, 25)
+        : cloneData(initialData.logs),
+      proposals: Array.isArray(parsed && parsed.proposals) && parsed.proposals.length > 0
+        ? parsed.proposals
+        : cloneData(initialData.proposals),
+      incs: normalizedIncs.length > 0 ? normalizedIncs : cloneData(initialData.incs)
+    };
+  }
+
+  function loadPersistedState() {
+    try {
+      if (typeof window.localStorage !== "undefined") {
+        var raw = window.localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && (Array.isArray(parsed.incs) || Array.isArray(parsed.proposals))) {
+            return { data: normalizeState(parsed), recoveredMsg: null };
+          }
+        }
+        for (var k = 0; k < FALLBACK_KEYS.length; k++) {
+          var oldRaw = window.localStorage.getItem(FALLBACK_KEYS[k]);
+          if (oldRaw) {
+            var oldParsed = JSON.parse(oldRaw);
+            if (oldParsed && (Array.isArray(oldParsed.incs) || Array.isArray(oldParsed.proposals))) {
+              var recovered = normalizeState(oldParsed);
+              recovered.logs.unshift("[" + TODAY + "] Recuperati automaticamente i dati salvati in precedenza.");
+              return {
+                data: recovered,
+                recoveredMsg: "Recuperati automaticamente i dati salvati dalle versioni precedenti."
+              };
+            }
+          }
+        }
+      }
+    } catch (e) {}
+
+    return { data: cloneData(initialData), recoveredMsg: null };
+  }
+
+  var loaded = loadPersistedState();
+  var state = loaded.data;
+  if (state.incs.length > 0) {
+    selectedIncId = state.incs[0].id;
+  }
+
+  function persistNow() {
+    try {
+      if (typeof window.localStorage !== "undefined") {
+        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      }
+    } catch (e) {}
+  }
+
+  function save() {
+    persistNow();
+    renderAll();
+  }
+
+  function daysDiff(dateStr) {
+    if (!dateStr || typeof dateStr !== "string") return 999;
+    var parts = dateStr.split("-");
+    if (parts.length !== 3) return 999;
+    var y = parseInt(parts[0], 10);
+    var m = parseInt(parts[1], 10);
+    var d = parseInt(parts[2], 10);
+    if (isNaN(y) || isNaN(m) || isNaN(d)) return 999;
+    var t0 = Date.UTC(2026, 11, 5);
+    var t1 = Date.UTC(y, m - 1, d);
+    return Math.round((t1 - t0) / 86400000);
+  }
+
+  function switchTab(tabName) {
+    var tabs = document.querySelectorAll("#main-tabs .tab");
+    var secs = document.querySelectorAll(".section");
+    for (var i = 0; i < tabs.length; i++) {
+      tabs[i].className = (tabs[i].getAttribute("data-tab") === tabName) ? "tab active" : "tab";
+    }
+    for (var j = 0; j < secs.length; j++) {
+      secs[j].className = (secs[j].id === tabName) ? "section active" : "section";
+    }
+  }
+
+  function findInc(id) {
+    for (var i = 0; i < state.incs.length; i++) {
+      if (state.incs[i].id === id) return state.incs[i];
+    }
+    return null;
+  }
+
+  function proposalMatchesTerm(p, term) {
+    var hay = (
+      (p.ruolo || "") + " " +
+      (p.azienda || "") + " " +
+      (p.fonte || "") + " " +
+      (p.tipo || "") + " " +
+      (p.compenso || "") + " " +
+      (p.ambito || "") + " " +
+      ((p.mansioni || []).join(" "))
+    ).toLowerCase();
+    return hay.indexOf(String(term || "").toLowerCase()) !== -1;
+  }
+
+  function synthesizeProposalForQuery(rawQuery) {
+    var clean = rawQuery.replace(/^\s+|\s+$/g, "");
+    var titleCase = clean.charAt(0).toUpperCase() + clean.slice(1);
+    return {
+      id: Date.now() + Math.floor(Math.random() * 1000),
+      ruolo: "Consulente / Operatore Remoto " + titleCase + " Italia",
+      azienda: "Impresa Digitale " + titleCase + " S.r.l.",
+      email: "selezione@impresadigitaleitalia.it",
+      fonte: "Ricerca Italia Auto",
+      tipo: "Partita IVA",
+      compenso: "€ 900 / mese",
+      scadenza: "2026-12-18",
+      ambito: "100% Remoto · Italia",
+      stato: "Da scegliere",
+      mansioni: buildDailyTasks(titleCase, "Partita IVA", null).map(function(t) { return t.text; })
+    };
+  }
+
+  function ensureSavedSearch(term) {
+    var clean = String(term || "").toLowerCase().replace(/^\s+|\s+$/g, "");
+    if (!clean) return null;
+    if (state.savedSearches.indexOf(clean) === -1) {
+      state.savedSearches.unshift(clean);
+    }
+    if (state.activeSearchTerms.indexOf(clean) === -1) {
+      state.activeSearchTerms.push(clean);
+    }
+    return clean;
+  }
+
+  function runSearchProposals() {
+    var input = document.getElementById("search-query");
+    var raw = (input && input.value ? input.value : "").replace(/^\s+|\s+$/g, "");
+    if (!raw) {
+      setBanner("Catalogo Italia attivo: mostra tutte le proposte disponibili.");
+      renderAll();
+      return;
+    }
+
+    var saved = ensureSavedSearch(raw);
+    var hasMatch = false;
+    for (var i = 0; i < state.proposals.length; i++) {
+      if (proposalMatchesTerm(state.proposals[i], saved)) {
+        hasMatch = true;
+        break;
+      }
+    }
+
+    if (!hasMatch) {
+      var created = synthesizeProposalForQuery(raw);
+      state.proposals.unshift(created);
+      state.logs.unshift("[" + TODAY + "] Ricerca \"" + saved + "\" salvata e aggiunta nuova proposta dedicata.");
+      setBanner("Ricerca \"" + saved + "\" salvata e attivata: creata 1 nuova proposta remota Italia.");
+    } else {
+      state.logs.unshift("[" + TODAY + "] Ricerca \"" + saved + "\" salvata tra le ricerche scelte.");
+      setBanner("Ricerca \"" + saved + "\" salvata e inclusa nelle ricerche selezionate.");
+    }
+    save();
+  }
+
+  function toggleSavedSearchChip(term) {
+    var idx = state.activeSearchTerms.indexOf(term);
+    if (idx === -1) {
+      state.activeSearchTerms.push(term);
+    } else {
+      state.activeSearchTerms.splice(idx, 1);
+    }
+    save();
+  }
+
+  function removeSavedSearchChip(term) {
+    var sIdx = state.savedSearches.indexOf(term);
+    if (sIdx !== -1) state.savedSearches.splice(sIdx, 1);
+    var aIdx = state.activeSearchTerms.indexOf(term);
+    if (aIdx !== -1) state.activeSearchTerms.splice(aIdx, 1);
+    save();
+  }
+
+  function selectAllSavedSearches() {
+    state.activeSearchTerms = state.savedSearches.slice();
+    save();
+  }
+
+  function clearSearchFilters() {
+    var sq = document.getElementById("search-query");
+    var ft = document.getElementById("filter-tipo");
+    var fs = document.getElementById("filter-stato");
+    if (sq) sq.value = "";
+    if (ft) ft.value = "ALL";
+    if (fs) fs.value = "ALL";
+    state.activeSearchTerms = [];
+    save();
+  }
+
+  function generateAutoProposals() {
+    if (!autoCatalog.length) return;
+    var existing = {};
+    for (var i = 0; i < state.proposals.length; i++) {
+      existing[state.proposals[i].ruolo] = true;
+    }
+    var added = 0;
+    for (var j = 0; j < autoCatalog.length; j++) {
+      var item = autoCatalog[j];
+      if (!existing[item.ruolo]) {
+        state.proposals.unshift({
+          id: Date.now() + added + Math.floor(Math.random() * 1000),
+          ruolo: item.ruolo,
+          azienda: item.azienda,
+          email: item.email,
+          fonte: item.fonte,
+          tipo: item.tipo,
+          compenso: item.compenso,
+          scadenza: item.scadenza,
+          ambito: item.ambito,
+          stato: "Da scegliere",
+          mansioni: item.mansioni
+        });
+        existing[item.ruolo] = true;
+        added++;
+        if (added >= 2) break;
+      }
+    }
+    if (added === 0) {
+      var t = autoCatalog[state.proposals.length % autoCatalog.length];
+      state.proposals.unshift({
+        id: Date.now() + Math.floor(Math.random() * 1000),
+        ruolo: t.ruolo + " (Nuova finestra Italia)",
+        azienda: t.azienda,
+        email: t.email,
+        fonte: t.fonte,
+        tipo: t.tipo,
+        compenso: t.compenso,
+        scadenza: "2026-12-26",
+        ambito: t.ambito,
+        stato: "Da scegliere",
+        mansioni: t.mansioni
+      });
+      added = 1;
+    }
+    var msg = "Generate " + added + " nuove proposte remote Italia con piano mansioni e contatto pronti.";
+    state.logs.unshift("[" + TODAY + "] " + msg);
+    state.logs = state.logs.slice(0, 25);
+    setBanner(msg);
+    save();
+  }
+
+  function chooseProposal(id) {
+    var prop = null;
+    for (var i = 0; i < state.proposals.length; i++) {
+      if (state.proposals[i].id === id) {
+        prop = state.proposals[i];
+        break;
+      }
+    }
+    if (!prop) return;
+    prop.stato = "Scelto";
+
+    var newId = Date.now() + Math.floor(Math.random() * 1000);
+    var newInc = {
+      id: newId,
+      titolo: prop.ruolo,
+      cliente: prop.azienda,
+      email: prop.email || "",
+      tipo: prop.tipo,
+      compenso: prop.compenso || "Da definire",
+      piva: "",
+      sdi: "",
+      fatturaStato: (prop.tipo === "Partita IVA") ? "Dati fiscali da richiedere" : "Contratto / Busta paga",
+      confermaInviata: false,
+      scadenza: prop.scadenza,
+      priorita: "Alta",
+      stato: "Da avviare",
+      nota: "Attivato da proposta (" + prop.fonte + " · " + prop.ambito + ")",
+      tasks: buildDailyTasks(prop.ruolo, prop.tipo, prop.mansioni)
+    };
+    state.incs.unshift(newInc);
+    selectedIncId = newId;
+    currentMsgType = "accettazione";
+
+    runAutomations(false, "Proposta scelta: creata scheda operativa con mail di conferma, mansioni del giorno e dati fatturazione.");
+    switchTab("incarichi");
+  }
+
+  function discardProposal(id) {
+    for (var i = 0; i < state.proposals.length; i++) {
+      if (state.proposals[i].id === id) {
+        state.proposals[i].stato = "Scartato";
+        state.logs.unshift("[" + TODAY + "] Proposta scartata: " + state.proposals[i].ruolo);
+        break;
+      }
+    }
+    save();
+  }
+
+  function addInc() {
+    var titoloEl = document.getElementById("inc-titolo");
+    var titolo = (titoloEl && titoloEl.value ? titoloEl.value : "").replace(/^\s+|\s+$/g, "");
+    if (!titolo) return;
+    var tipo = document.getElementById("inc-tipo").value;
+    var piva = (document.getElementById("inc-piva").value || "").replace(/^\s+|\s+$/g, "");
+    var sdi = (document.getElementById("inc-sdi").value || "").replace(/^\s+|\s+$/g, "");
+    var newId = Date.now() + Math.floor(Math.random() * 1000);
+
+    state.incs.unshift({
+      id: newId,
+      titolo: titolo,
+      cliente: (document.getElementById("inc-cliente").value || "").replace(/^\s+|\s+$/g, "") || "Committente",
+      email: (document.getElementById("inc-email").value || "").replace(/^\s+|\s+$/g, ""),
+      tipo: tipo,
+      compenso: (document.getElementById("inc-compenso").value || "").replace(/^\s+|\s+$/g, "") || "Da concordare",
+      piva: piva,
+      sdi: sdi,
+      fatturaStato: (tipo === "Partita IVA")
+        ? ((piva && sdi) ? "Da fatturare" : "Dati fiscali da richiedere")
+        : "Contratto / Busta paga",
+      confermaInviata: false,
+      scadenza: document.getElementById("inc-scadenza").value || "2026-12-15",
+      priorita: document.getElementById("inc-priorita").value,
+      stato: document.getElementById("inc-stato").value,
+      nota: (document.getElementById("inc-nota").value || "").replace(/^\s+|\s+$/g, "") || "Incarico attivo",
+      tasks: buildDailyTasks(titolo, tipo, null)
+    });
+
+    titoloEl.value = "";
+    document.getElementById("inc-cliente").value = "";
+    document.getElementById("inc-email").value = "";
+    document.getElementById("inc-compenso").value = "";
+    document.getElementById("inc-piva").value = "";
+    document.getElementById("inc-sdi").value = "";
+    document.getElementById("inc-nota").value = "";
+
+    selectedIncId = newId;
+    runAutomations(false, "Nuovo incarico creato con piano mansioni e scheda fatturazione pronti.");
+  }
+
+  function openWorkspace(id) {
+    selectedIncId = id;
+    switchTab("incarichi");
+    renderAll();
+  }
+
+  function toggleTask(incId, taskId) {
+    var inc = findInc(incId);
+    if (!inc || !Array.isArray(inc.tasks)) return;
+    var allDone = true;
+    for (var i = 0; i < inc.tasks.length; i++) {
+      if (inc.tasks[i].id === taskId) {
+        inc.tasks[i].done = !inc.tasks[i].done;
+      }
+      if (!inc.tasks[i].done) allDone = false;
+    }
+    if (allDone && inc.stato !== "Completato") {
+      inc.stato = "Completato";
+      state.logs.unshift("[" + TODAY + "] Tutte le mansioni completate per: " + inc.titolo + " (stato aggiornato a Completato).");
+    } else if (!allDone && inc.stato === "Da avviare") {
+      inc.stato = "In lavorazione";
+    }
+    save();
+  }
+
+  function addTaskToInc(incId) {
+    var inc = findInc(incId);
+    var input = document.getElementById("new-task-input");
+    if (!inc || !input) return;
+    var txt = (input.value || "").replace(/^\s+|\s+$/g, "");
+    if (!txt) return;
+    if (!Array.isArray(inc.tasks)) inc.tasks = [];
+    inc.tasks.push({
+      id: Date.now() + Math.floor(Math.random() * 1000),
+      text: txt,
+      done: false
+    });
+    save();
+  }
+
+  function saveFiscalDetails(incId) {
+    var inc = findInc(incId);
+    if (!inc) return;
+    inc.cliente = (document.getElementById("ws-cliente").value || "").replace(/^\s+|\s+$/g, "") || inc.cliente;
+    inc.email = (document.getElementById("ws-email").value || "").replace(/^\s+|\s+$/g, "");
+    inc.compenso = (document.getElementById("ws-compenso").value || "").replace(/^\s+|\s+$/g, "");
+    inc.piva = (document.getElementById("ws-piva").value || "").replace(/^\s+|\s+$/g, "");
+    inc.sdi = (document.getElementById("ws-sdi").value || "").replace(/^\s+|\s+$/g, "");
+    inc.fatturaStato = document.getElementById("ws-fattura").value;
+    if (inc.tipo === "Partita IVA" && inc.piva && inc.sdi && inc.fatturaStato === "Dati fiscali da richiedere") {
+      inc.fatturaStato = "Da fatturare";
+    }
+    state.logs.unshift("[" + TODAY + "] Aggiornati dati fiscali/compenso per: " + inc.titolo);
+    save();
+  }
+
+  function buildMessageText(inc, type) {
+    if (type === "brief") {
+      return "Oggetto: Allineamento operativo e priorità giornaliere — " + inc.titolo + "\n\n" +
+        "Buongiorno " + inc.cliente + ",\n" +
+        "per organizzare al meglio le attività da remoto su \"" + inc.titolo + "\", vi chiedo gentile conferma su:\n" +
+        "1. Priorità principali da chiudere nella giornata di oggi;\n" +
+        "2. Cartelle condivise, modelli o accessi operativi da utilizzare;\n" +
+        "3. Orario o modalità preferita per l'aggiornamento di avanzamento (email/chat/call).\n\n" +
+        "Resto operativa e in attesa delle indicazioni.\nCordiali saluti";
+    }
+    if (type === "report") {
+      var doneList = [];
+      var todoList = [];
+      for (var i = 0; i < (inc.tasks || []).length; i++) {
+        if (inc.tasks[i].done) doneList.push("- " + inc.tasks[i].text);
+        else todoList.push("- " + inc.tasks[i].text);
+      }
+      return "Oggetto: Aggiornamento avanzamento attività (" + TODAY + ") — " + inc.titolo + "\n\n" +
+        "Buongiorno " + inc.cliente + ",\n" +
+        "ecco il riepilogo operativo aggiornato:\n\n" +
+        "Attività completate:\n" + (doneList.length ? doneList.join("\n") : "- Avvio presa in carico") + "\n\n" +
+        "Prossimi passaggi in corso:\n" + (todoList.length ? todoList.join("\n") : "- Nessuna attività residua") + "\n\n" +
+        "Cordiali saluti";
+    }
+    var fiscalPart = (inc.tipo === "Partita IVA")
+      ? "Operando con Partita IVA, vi chiedo gentilmente di inviarmi i dati completi per la fatturazione elettronica (Ragione Sociale, Sede Legale, Partita IVA / Codice Fiscale e Codice Univoco SDI o PEC), insieme alla conferma del compenso (" + inc.compenso + ") e dei termini di pagamento.\n\n"
+      : "Vi chiedo gentilmente conferma delle condizioni contrattuali (" + inc.tipo + " — " + inc.compenso + ") e dei riferimenti operativi per iniziare.\n\n";
+
+    return "Oggetto: Accettazione incarico e richiesta dati operativi — " + inc.titolo + "\n\n" +
+      "Buongiorno " + inc.cliente + ",\n" +
+      "confermo con piacere la mia accettazione e disponibilità per l'incarico \"" + inc.titolo + "\" in modalità 100% remota.\n\n" +
+      fiscalPart +
+      "Resto inoltre in attesa delle indicazioni sulle mansioni prioritarie da svolgere oggi e sugli strumenti/cartelle condivise di lavoro.\n\n" +
+      "Cordiali saluti";
+  }
+
+  function copyGeneratedMessage(incId) {
+    var inc = findInc(incId);
+    var box = document.getElementById("ws-msg-box");
+    if (!inc || !box) return;
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(box.value);
+      } else {
+        box.select();
+        document.execCommand("copy");
+      }
+    } catch (e) {}
+    if (currentMsgType === "accettazione") {
+      inc.confermaInviata = true;
+      if (inc.stato === "Da avviare") inc.stato = "In lavorazione";
+      if (inc.tasks && inc.tasks.length > 0) inc.tasks[0].done = true;
+    }
+    state.logs.unshift("[" + TODAY + "] Messaggio (" + currentMsgType + ") copiato e pronto per l'invio a " + inc.cliente + ".");
+    setBanner("Messaggio copiato negli appunti e pronto per l'invio a " + inc.cliente + ".");
+    save();
+  }
+
+  function openMailClient(incId) {
+    var inc = findInc(incId);
+    var box = document.getElementById("ws-msg-box");
+    if (!inc || !box) return;
+    var lines = box.value.split("\n");
+    var subject = lines[0].replace(/^Oggetto:\s*/i, "");
+    var body = lines.slice(2).join("\n");
+    if (currentMsgType === "accettazione") {
+      inc.confermaInviata = true;
+      if (inc.stato === "Da avviare") inc.stato = "In lavorazione";
+      if (inc.tasks && inc.tasks.length > 0) inc.tasks[0].done = true;
+      save();
+    }
+    window.location.href = "mailto:" + encodeURIComponent(inc.email || "") +
+      "?subject=" + encodeURIComponent(subject) +
+      "&body=" + encodeURIComponent(body);
+  }
+
+  function runAutomations(manual, customMsg) {
+    var changes = 0;
+    for (var i = 0; i < state.incs.length; i++) {
+      var inc = state.incs[i];
+      if (state.settings.autoUrgenza && inc.stato !== "Completato") {
+        if (daysDiff(inc.scadenza) <= 4 && inc.priorita !== "Alta") {
+          inc.priorita = "Alta";
+          changes++;
+        }
+      }
+      if (inc.tipo === "Partita IVA" && inc.stato === "Completato" && inc.fatturaStato === "Da fatturare") {
+        inc.priorita = "Alta";
+      }
+    }
+    if (state.settings.autoOrdina) {
+      var rank = { Alta: 0, Media: 1, Bassa: 2 };
+      state.incs.sort(function(a, b) {
+        var pa = rank[a.priorita] !== undefined ? rank[a.priorita] : 1;
+        var pb = rank[b.priorita] !== undefined ? rank[b.priorita] : 1;
+        if (pa !== pb) return pa - pb;
+        return daysDiff(a.scadenza) - daysDiff(b.scadenza);
+      });
+    }
+    var msg = customMsg || loaded.recoveredMsg || (manual
+      ? "Automazioni eseguite: " + changes + " incarichi aggiornati per scadenza/urgenza."
+      : "Flusso automatico v11 attivo: ricerche salvate, mansioni giornaliere e fatturazione sincronizzati.");
+    if (manual || changes > 0 || customMsg) {
+      state.logs.unshift("[" + TODAY + "] " + msg);
+      state.logs = state.logs.slice(0, 25);
+    }
+    setBanner(msg);
+    save();
+  }
+
+  function setBanner(msg) {
+    var b = document.getElementById("dash-banner");
+    if (b) b.textContent = msg;
+  }
+
+  function cycleIncState(id) {
+    var states = ["Da avviare", "In lavorazione", "In attesa di riscontro", "Completato"];
+    var inc = findInc(id);
+    if (!inc) return;
+    var idx = states.indexOf(inc.stato);
+    inc.stato = states[(idx + 1) % states.length];
+    save();
+  }
+
+  function badgeClass(val) {
+    if (val === "Completato" || val === "Scelto" || val === "Pagata") return "b-ok";
+    if (val === "Scartato" || val === "Dati fiscali da richiedere") return "b-danger";
+    if (val === "Alta" || val.indexOf("attesa") !== -1 || val === "Da scegliere" || val === "Da fatturare") return "b-warn";
+    return "b-info";
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function renderSavedSearches() {
+    var box = document.getElementById("saved-searches-box");
+    if (!box) return;
+    var html = "";
+    for (var i = 0; i < state.savedSearches.length; i++) {
+      var term = state.savedSearches[i];
+      var isActive = state.activeSearchTerms.indexOf(term) !== -1;
+      html +=
+        '<span style="display:inline-flex;align-items:center;gap:4px;">' +
+          '<button type="button" class="chip-btn ' + (isActive ? 'active-chip' : '') + '" data-term="' + escapeHtml(term) + '">' +
+            (isActive ? '✓ ' : '') + escapeHtml(term) +
+          '</button>' +
+          '<button type="button" class="btn-soft del-search-btn" data-del-term="' + escapeHtml(term) + '" title="Rimuovi ricerca salvata" style="padding:3px 7px;font-size:0.74rem;">&times;</button>' +
+        '</span>';
+    }
+    box.innerHTML = html || '<span class="mini-meta">Nessuna ricerca salvata al momento.</span>';
+
+    var chipBtns = box.querySelectorAll(".chip-btn");
+    for (var c = 0; c < chipBtns.length; c++) {
+      chipBtns[c].addEventListener("click", function() {
+        toggleSavedSearchChip(this.getAttribute("data-term"));
+      });
+    }
+    var delBtns = box.querySelectorAll(".del-search-btn");
+    for (var d = 0; d < delBtns.length; d++) {
+      delBtns[d].addEventListener("click", function() {
+        removeSavedSearchChip(this.getAttribute("data-del-term"));
+      });
+    }
+  }
+
+  function renderWorkspace() {
+    var box = document.getElementById("op-workspace");
+    var inc = findInc(selectedIncId);
+    if (!inc) {
+      box.style.display = "none";
+      return;
+    }
+    box.style.display = "block";
+    var tasks = inc.tasks || [];
+    var tasksHtml = "";
+    for (var i = 0; i < tasks.length; i++) {
+      var t = tasks[i];
+      tasksHtml +=
+        '<li class="task-item">' +
+          '<input type="checkbox" class="ws-task-chk" data-task-id="' + t.id + '" ' + (t.done ? 'checked' : '') + ' />' +
+          '<span class="' + (t.done ? 'task-done' : '') + '">' + escapeHtml(t.text) + '</span>' +
+        '</li>';
+    }
+
+    var msgText = buildMessageText(inc, currentMsgType);
+
+    box.innerHTML =
+      '<div class="section-header">' +
+        '<div>' +
+          '<h2>Scheda operativa automatica: ' + escapeHtml(inc.titolo) + '</h2>' +
+          '<div class="sub">' + escapeHtml(inc.cliente + " · " + inc.tipo + " · Compenso: " + inc.compenso) + '</div>' +
+        '</div>' +
+        '<span class="badge ' + (inc.confermaInviata ? 'b-ok' : 'b-warn') + '">' +
+          (inc.confermaInviata ? 'Accettazione inviata/pronta' : 'Da inviare accettazione al committente') +
+        '</span>' +
+      '</div>' +
+
+      '<div class="panel-grid">' +
+        '<div>' +
+          '<strong>1. Mansioni giornaliere (checklist automatica)</strong>' +
+          '<ul class="task-list">' + tasksHtml + '</ul>' +
+          '<div class="row row-search" style="margin-top:8px;margin-bottom:0;grid-template-columns:1fr auto;">' +
+            '<input id="new-task-input" placeholder="Aggiungi mansione di oggi..." />' +
+            '<button type="button" class="btn-soft" id="btn-add-task">+ Aggiungi</button>' +
+          '</div>' +
+        '</div>' +
+
+        '<div>' +
+          '<strong>2. Comunicazioni automatiche all\'azienda</strong>' +
+          '<div class="msg-tabs" style="margin-top:8px;">' +
+            '<button type="button" class="ws-msg-tab ' + (currentMsgType === 'accettazione' ? 'btn-primary' : 'btn-soft') + '" data-msg="accettazione">1. Accettazione + Dati P.IVA</button>' +
+            '<button type="button" class="ws-msg-tab ' + (currentMsgType === 'brief' ? 'btn-primary' : 'btn-soft') + '" data-msg="brief">2. Richiesta mansioni oggi</button>' +
+            '<button type="button" class="ws-msg-tab ' + (currentMsgType === 'report' ? 'btn-primary' : 'btn-soft') + '" data-msg="report">3. Report avanzamento</button>' +
+          '</div>' +
+          '<textarea id="ws-msg-box" rows="8">' + escapeHtml(msgText) + '</textarea>' +
+          '<div class="actions" style="margin-top:8px;">' +
+            '<button type="button" class="btn-ok" id="btn-copy-msg">Copia testo e segna inviato</button>' +
+            '<button type="button" class="btn-info" id="btn-open-mail">Apri nel programma Email</button>' +
+          '</div>' +
+        '</div>' +
+
+        '<div>' +
+          '<strong>3. Dati fiscali cliente &amp; Fatturazione (' + escapeHtml(inc.tipo) + ')</strong>' +
+          '<div style="display:grid;gap:8px;margin-top:8px;">' +
+            '<input id="ws-cliente" value="' + escapeHtml(inc.cliente) + '" placeholder="Ragione sociale completa" />' +
+            '<input id="ws-email" value="' + escapeHtml(inc.email || "") + '" placeholder="Email / PEC committente" />' +
+            '<input id="ws-compenso" value="' + escapeHtml(inc.compenso || "") + '" placeholder="Compenso pattuito (es. € 950)" />' +
+            '<input id="ws-piva" value="' + escapeHtml(inc.piva || "") + '" placeholder="Partita IVA / CF cliente" />' +
+            '<input id="ws-sdi" value="' + escapeHtml(inc.sdi || "") + '" placeholder="Codice Univoco SDI o PEC fattura" />' +
+            '<select id="ws-fattura">' +
+              '<option ' + (inc.fatturaStato === "Dati fiscali da richiedere" ? "selected" : "") + '>Dati fiscali da richiedere</option>' +
+              '<option ' + (inc.fatturaStato === "Da fatturare" ? "selected" : "") + '>Da fatturare</option>' +
+              '<option ' + (inc.fatturaStato === "Fatturata" ? "selected" : "") + '>Fatturata</option>' +
+              '<option ' + (inc.fatturaStato === "Pagata" ? "selected" : "") + '>Pagata</option>' +
+              '<option ' + (inc.fatturaStato === "Contratto / Busta paga" ? "selected" : "") + '>Contratto / Busta paga</option>' +
+            '</select>' +
+            '<button type="button" class="btn-primary" id="btn-save-fiscal">Salva dati fiscali e compenso</button>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+
+    var taskChecks = box.querySelectorAll(".ws-task-chk");
+    for (var tc = 0; tc < taskChecks.length; tc++) {
+      taskChecks[tc].addEventListener("change", function() {
+        toggleTask(inc.id, parseInt(this.getAttribute("data-task-id"), 10));
+      });
+    }
+    var btnAddTask = document.getElementById("btn-add-task");
+    if (btnAddTask) btnAddTask.addEventListener("click", function() { addTaskToInc(inc.id); });
+
+    var msgTabs = box.querySelectorAll(".ws-msg-tab");
+    for (var mt = 0; mt < msgTabs.length; mt++) {
+      msgTabs[mt].addEventListener("click", function() {
+        currentMsgType = this.getAttribute("data-msg");
+        renderWorkspace();
+      });
+    }
+    var btnCopyMsg = document.getElementById("btn-copy-msg");
+    if (btnCopyMsg) btnCopyMsg.addEventListener("click", function() { copyGeneratedMessage(inc.id); });
+
+    var btnOpenMail = document.getElementById("btn-open-mail");
+    if (btnOpenMail) btnOpenMail.addEventListener("click", function() { openMailClient(inc.id); });
+
+    var btnSaveFiscal = document.getElementById("btn-save-fiscal");
+    if (btnSaveFiscal) btnSaveFiscal.addEventListener("click", function() { saveFiscalDetails(inc.id); });
+  }
+
+  function renderAll() {
+    renderSavedSearches();
+
+    document.getElementById("auto-proposte").checked = state.settings.autoProposte;
+    document.getElementById("auto-kit").checked = state.settings.autoKit;
+    document.getElementById("auto-urgenza").checked = state.settings.autoUrgenza;
+    document.getElementById("auto-ordina").checked = state.settings.autoOrdina;
+
+    var openProps = 0;
+    for (var a = 0; a < state.proposals.length; a++) {
+      if (state.proposals[a].stato === "Da scegliere") openProps++;
+    }
+    var activeIncs = 0;
+    var urgent = 0;
+    var toBill = 0;
+    for (var b = 0; b < state.incs.length; b++) {
+      var item = state.incs[b];
+      if (item.stato !== "Completato") {
+        activeIncs++;
+        if (daysDiff(item.scadenza) <= 4) urgent++;
+      }
+      if (item.fatturaStato === "Da fatturare" || item.fatturaStato === "Fatturata" || item.fatturaStato === "Dati fiscali da richiedere") {
+        toBill++;
+      }
+    }
+
+    document.getElementById("kpi-prop").textContent = openProps;
+    document.getElementById("kpi-inc").textContent = activeIncs;
+    document.getElementById("kpi-urgent").textContent = urgent;
+    document.getElementById("kpi-bill").textContent = toBill;
+
+    var q = (document.getElementById("search-query").value || "").toLowerCase().replace(/^\s+|\s+$/g, "");
+    var fTipo = document.getElementById("filter-tipo").value;
+    var fStato = document.getElementById("filter-stato").value;
+
+    var propRows = "";
+    var visibleProps = 0;
+    for (var c = 0; c < state.proposals.length; c++) {
+      var p = state.proposals[c];
+      var matchTipo = (fTipo === "ALL" || p.tipo === fTipo);
+      var matchStato = (fStato === "ALL" || p.stato === fStato);
+
+      var matchSaved = true;
+      if (state.activeSearchTerms.length > 0) {
+        matchSaved = false;
+        for (var s = 0; s < state.activeSearchTerms.length; s++) {
+          if (proposalMatchesTerm(p, state.activeSearchTerms[s])) {
+            matchSaved = true;
+            break;
+          }
+        }
+      }
+
+      var matchTyping = (!q || proposalMatchesTerm(p, q));
+
+      if (matchTipo && matchStato && matchSaved && matchTyping) {
+        visibleProps++;
+        var btns = (p.stato === "Da scegliere")
+          ? '<button type="button" class="btn-ok prop-choose-btn" data-id="' + p.id + '">Scegli e avvia</button>' +
+            '<button type="button" class="btn-danger prop-discard-btn" data-id="' + p.id + '">Scarta</button>'
+          : '<span class="sub">Attivata</span>';
+        propRows +=
+          '<tr>' +
+            '<td><strong>' + escapeHtml(p.ruolo) + '</strong><div class="mini-meta">' + escapeHtml(p.ambito) + '</div></td>' +
+            '<td>' + escapeHtml(p.azienda) + '</td>' +
+            '<td>' + escapeHtml(p.fonte) + '<div class="mini-meta">' + escapeHtml(p.email || "") + '</div></td>' +
+            '<td>' + escapeHtml(p.tipo) + '</td>' +
+            '<td><strong>' + escapeHtml(p.compenso || "Da definire") + '</strong></td>' +
+            '<td>' + escapeHtml(p.scadenza) + '</td>' +
+            '<td><span class="badge ' + badgeClass(p.stato) + '">' + escapeHtml(p.stato) + '</span></td>' +
+            '<td class="actions">' + btns + '</td>' +
+          '</tr>';
+      }
+    }
+    document.getElementById("prop-table").innerHTML = propRows || '<tr><td colspan="8">Nessuna proposta trovata per i filtri selezionati.</td></tr>';
+
+    var sStatus = document.getElementById("search-status");
+    if (sStatus) {
+      if (state.activeSearchTerms.length > 0) {
+        sStatus.textContent = "Ricerche scelte attive (" + state.activeSearchTerms.join(", ") + "): " + visibleProps + " proposte visibili su " + state.proposals.length + ".";
+      } else if (q) {
+        sStatus.textContent = "Filtro rapido \"" + q + "\": " + visibleProps + " proposte visibili su " + state.proposals.length + ".";
+      } else {
+        sStatus.textContent = "Tutte le proposte visibili: " + visibleProps + " su " + state.proposals.length + ".";
+      }
+    }
+
+    var chooseBtns = document.querySelectorAll(".prop-choose-btn");
+    for (var cb = 0; cb < chooseBtns.length; cb++) {
+      chooseBtns[cb].addEventListener("click", function() {
+        chooseProposal(parseInt(this.getAttribute("data-id"), 10));
+      });
+    }
+    var discardBtns = document.querySelectorAll(".prop-discard-btn");
+    for (var db = 0; db < discardBtns.length; db++) {
+      discardBtns[db].addEventListener("click", function() {
+        discardProposal(parseInt(this.getAttribute("data-id"), 10));
+      });
+    }
+
+    var incRows = "";
+    for (var d = 0; d < state.incs.length; d++) {
+      var inc = state.incs[d];
+      var doneCount = 0;
+      var totalCount = (inc.tasks || []).length;
+      for (var t = 0; t < totalCount; t++) {
+        if (inc.tasks[t].done) doneCount++;
+      }
+      incRows +=
+        '<tr>' +
+          '<td><strong>' + escapeHtml(inc.titolo) + '</strong><div class="mini-meta">' + (inc.confermaInviata ? 'Conferma inviata' : 'Conferma da inviare') + '</div></td>' +
+          '<td>' + escapeHtml(inc.cliente) + '<div class="mini-meta">' + escapeHtml(inc.piva ? "P.IVA: " + inc.piva : (inc.email || "")) + '</div></td>' +
+          '<td>' + escapeHtml(inc.tipo) + '<div class="mini-meta"><strong>' + escapeHtml(inc.compenso || "") + '</strong></div></td>' +
+          '<td><span class="badge b-info">' + doneCount + '/' + totalCount + ' mansioni</span></td>' +
+          '<td><span class="badge ' + badgeClass(inc.fatturaStato) + '">' + escapeHtml(inc.fatturaStato) + '</span></td>' +
+          '<td>' + escapeHtml(inc.scadenza) + '</td>' +
+          '<td><span class="badge ' + badgeClass(inc.priorita) + '">' + escapeHtml(inc.priorita) + '</span></td>' +
+          '<td><span class="badge ' + badgeClass(inc.stato) + '">' + escapeHtml(inc.stato) + '</span></td>' +
+          '<td class="actions">' +
+            '<button type="button" class="btn-primary inc-open-btn" data-id="' + inc.id + '">Apri scheda operativa</button>' +
+            '<button type="button" class="btn-soft inc-state-btn" data-id="' + inc.id + '">Stato</button>' +
+          '</td>' +
+        '</tr>';
+    }
+    document.getElementById("inc-table").innerHTML = incRows || '<tr><td colspan="9">Nessun incarico presente.</td></tr>';
+
+    var openBtns = document.querySelectorAll(".inc-open-btn");
+    for (var ob = 0; ob < openBtns.length; ob++) {
+      openBtns[ob].addEventListener("click", function() {
+        openWorkspace(parseInt(this.getAttribute("data-id"), 10));
+      });
+    }
+    var stateBtns = document.querySelectorAll(".inc-state-btn");
+    for (var sb = 0; sb < stateBtns.length; sb++) {
+      stateBtns[sb].addEventListener("click", function() {
+        cycleIncState(parseInt(this.getAttribute("data-id"), 10));
+      });
+    }
+
+    var dashRows = "";
+    for (var e = 0; e < state.proposals.length; e++) {
+      var pr = state.proposals[e];
+      if (pr.stato === "Da scegliere") {
+        dashRows +=
+          '<tr>' +
+            '<td><strong>' + escapeHtml(pr.ruolo + " — " + pr.azienda) + '</strong></td>' +
+            '<td>' + escapeHtml("Proposta Auto · " + pr.tipo + " (" + (pr.compenso || "") + ")") + '</td>' +
+            '<td>' + escapeHtml(pr.scadenza) + '</td>' +
+            '<td><span class="badge b-warn">Media</span></td>' +
+            '<td><span class="badge b-warn">Da scegliere</span></td>' +
+            '<td><button type="button" class="btn-ok dash-choose-btn" data-id="' + pr.id + '">Scegli e avvia flusso</button></td>' +
+          '</tr>';
+      }
+    }
+    for (var f = 0; f < state.incs.length; f++) {
+      var ac = state.incs[f];
+      if (ac.stato !== "Completato") {
+        dashRows +=
+          '<tr>' +
+            '<td><strong>' + escapeHtml(ac.titolo + " (" + ac.cliente + ")") + '</strong></td>' +
+            '<td>' + escapeHtml("Incarico · " + ac.fatturaStato) + '</td>' +
+            '<td>' + escapeHtml(ac.scadenza) + '</td>' +
+            '<td><span class="badge ' + badgeClass(ac.priorita) + '">' + escapeHtml(ac.priorita) + '</span></td>' +
+            '<td><span class="badge ' + badgeClass(ac.stato) + '">' + escapeHtml(ac.stato) + '</span></td>' +
+            '<td><button type="button" class="btn-primary dash-open-btn" data-id="' + ac.id + '">Mansioni &amp; Fattura</button></td>' +
+          '</tr>';
+      }
+    }
+    document.getElementById("dash-table").innerHTML = dashRows || '<tr><td colspan="6">Tutto aggiornato.</td></tr>';
+
+    var dashChoose = document.querySelectorAll(".dash-choose-btn");
+    for (var dc = 0; dc < dashChoose.length; dc++) {
+      dashChoose[dc].addEventListener("click", function() {
+        chooseProposal(parseInt(this.getAttribute("data-id"), 10));
+      });
+    }
+    var dashOpen = document.querySelectorAll(".dash-open-btn");
+    for (var doBtn = 0; doBtn < dashOpen.length; doBtn++) {
+      dashOpen[doBtn].addEventListener("click", function() {
+        openWorkspace(parseInt(this.getAttribute("data-id"), 10));
+      });
+    }
+
+    var logsHtml = "";
+    for (var g = 0; g < state.logs.length; g++) {
+      logsHtml += "<li>" + escapeHtml(state.logs[g]) + "</li>";
+    }
+    document.getElementById("auto-log").innerHTML = logsHtml;
+
+    renderWorkspace();
+  }
+
+  function exportCSV() {
+    var rows = [
+      ["Sezione", "Titolo", "Committente", "Contratto", "Compenso", "P.IVA", "SDI/PEC", "Stato Fattura", "Scadenza", "Stato"]
+    ];
+    for (var i = 0; i < state.proposals.length; i++) {
+      var p = state.proposals[i];
+      rows.push(["Proposta", p.ruolo, p.azienda, p.tipo, p.compenso || "", "", p.email || "", "", p.scadenza, p.stato]);
+    }
+    for (var j = 0; j < state.incs.length; j++) {
+      var inc = state.incs[j];
+      rows.push(["Incarico", inc.titolo, inc.cliente, inc.tipo, inc.compenso || "", inc.piva || "", inc.sdi || "", inc.fatturaStato || "", inc.scadenza, inc.stato]);
+    }
+    var csvLines = [];
+    for (var r = 0; r < rows.length; r++) {
+      var cells = [];
+      for (var c = 0; c < rows[r].length; c++) {
+        cells.push('"' + String(rows[r][c]).replace(/"/g, '""') + '"');
+      }
+      csvLines.push(cells.join(";"));
+    }
+    var blob = new Blob([csvLines.join("\n")], { type: "text/csv;charset=utf-8;" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "hub-lavoro-remoto-italia-v11.csv";
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function exportJSONBackup() {
+    var blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json;charset=utf-8;" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "backup-hub-lavoro-remoto-italia.json";
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function importJSONBackup(inputEl) {
+    if (!inputEl || !inputEl.files || !inputEl.files[0]) return;
+    var reader = new FileReader();
+    reader.onload = function(ev) {
+      try {
+        var parsed = JSON.parse(ev.target.result);
+        state = normalizeState(parsed);
+        state.logs.unshift("[" + TODAY + "] Backup JSON ripristinato con successo.");
+        if (state.incs.length > 0) selectedIncId = state.incs[0].id;
+        setBanner("Backup JSON ripristinato correttamente.");
+        save();
+      } catch (e) {
+        setBanner("File di backup non valido: controlla che sia un JSON esportato dall'app.");
+      }
+      inputEl.value = "";
+    };
+    reader.readAsText(inputEl.files[0], "utf-8");
+  }
+
+  function bindStaticEvents() {
+    var tabButtons = document.querySelectorAll("#main-tabs .tab");
+    for (var i = 0; i < tabButtons.length; i++) {
+      tabButtons[i].addEventListener("click", function() {
+        switchTab(this.getAttribute("data-tab"));
+      });
+    }
+
+    document.getElementById("btn-dash-gen").addEventListener("click", generateAutoProposals);
+    document.getElementById("btn-dash-run").addEventListener("click", function() { runAutomations(true); });
+    document.getElementById("btn-gen-proposals").addEventListener("click", generateAutoProposals);
+
+    document.getElementById("btn-run-search").addEventListener("click", runSearchProposals);
+    document.getElementById("search-query").addEventListener("input", renderAll);
+    document.getElementById("search-query").addEventListener("keydown", function(ev) {
+      if (ev.key === "Enter") {
+        ev.preventDefault();
+        runSearchProposals();
+      }
+    });
+    document.getElementById("btn-select-all-searches").addEventListener("click", selectAllSavedSearches);
+    document.getElementById("btn-clear-search").addEventListener("click", clearSearchFilters);
+
+    document.getElementById("filter-tipo").addEventListener("change", renderAll);
+    document.getElementById("filter-stato").addEventListener("change", renderAll);
+    document.getElementById("btn-add-inc").addEventListener("click", addInc);
+
+    document.getElementById("auto-proposte").addEventListener("change", function() {
+      state.settings.autoProposte = !!this.checked;
+      runAutomations(true);
+    });
+    document.getElementById("auto-kit").addEventListener("change", function() {
+      state.settings.autoKit = !!this.checked;
+      runAutomations(true);
+    });
+    document.getElementById("auto-urgenza").addEventListener("change", function() {
+      state.settings.autoUrgenza = !!this.checked;
+      runAutomations(true);
+    });
+    document.getElementById("auto-ordina").addEventListener("change", function() {
+      state.settings.autoOrdina = !!this.checked;
+      runAutomations(true);
+    });
+    document.getElementById("btn-auto-run").addEventListener("click", function() { runAutomations(true); });
+
+    document.getElementById("btn-export-csv").addEventListener("click", exportCSV);
+    document.getElementById("btn-export-json").addEventListener("click", exportJSONBackup);
+    document.getElementById("input-import-json").addEventListener("change", function() { importJSONBackup(this); });
+    document.getElementById("btn-reset-demo").addEventListener("click", function() {
+      state = cloneData(initialData);
+      selectedIncId = state.incs[0].id;
+      save();
+    });
+  }
+
+  bindStaticEvents();
+  runAutomations(false);
+})();
+</script>
+</body>
+</html>
